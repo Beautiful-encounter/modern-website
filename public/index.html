@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Union Arena TCG - Competitive Deck Support</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <h1>⚔️ Union Arena TCG</h1>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link" data-page="home">首頁</a></li>
+        <li><a href="#" class="nav-link" data-page="cards">卡牌庫</a></li>
+        <li><a href="#" class="nav-link" data-page="decks">套牌原型</a></li>
+        <li><a href="#" class="nav-link" data-page="beginner">新手入門</a></li>
+      </ul>
+      <div class="language-switcher">
+        <button id="langBtn" class="lang-btn">🌍 EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main id="app" class="app-container">
+    <!-- HOME PAGE -->
+    <section id="page-home" class="page active">
+      <section class="hero">
+        <div class="hero-content">
+          <h1 data-en="Union Arena TCG - Competitive Decision Support" data-zh="Union Arena TCG - 競技決策支援">
+            Union Arena TCG - Competitive Decision Support
+          </h1>
+          <p class="subtitle" data-en="Build stronger decks. Make better decisions. Master the game." data-zh="建構更強的套牌。做出更好的決定。掌握遊戲。">
+            Build stronger decks. Make better decisions. Master the game.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="goToPage('beginner')" data-en="New to SAO? Start Here" data-zh="剛接觸 SAO？從這裡開始">
+              New to SAO? Start Here
+            </button>
+            <button class="btn btn-secondary" onclick="goToPage('cards')" data-en="Browse Card Database" data-zh="瀏覽卡牌庫">
+              Browse Card Database
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Stats -->
+      <section class="stats-section">
+        <div class="container">
+          <div class="stat-card">
+            <h3>10</h3>
+            <p data-en="Core Cards" data-zh="核心卡牌">Core Cards</p>
+          </div>
+          <div class="stat-card">
+            <h3>2</h3>
+            <p data-en="Deck Archetypes" data-zh="套牌原型">Deck Archetypes</p>
+          </div>
+          <div class="stat-card">
+            <h3>5</h3>
+            <p data-en="Card Roles" data-zh="卡牌角色">Card Roles</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- CARD DATABASE PAGE -->
+    <section id="page-cards" class="page">
+      <div class="container">
+        <h1 data-en="Card Database" data-zh="卡牌庫">Card Database</h1>
+        
+        <!-- Filters -->
+        <div class="filter-section">
+          <div class="filter-group">
+            <label data-en="Filter by Card Type:" data-zh="按卡牌類型篩選：">Filter by Card Type:</label>
+            <select id="cardTypeFilter" onchange="filterCards()">
+              <option value="">-- All --</option>
+              <option value="Character" data-en="Character Card" data-zh="角色卡">Character Card</option>
+              <option value="Event" data-en="Event Card" data-zh="事件卡">Event Card</option>
+              <option value="Field" data-en="Field Card" data-zh="場地卡">Field Card</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label data-en="Filter by Power Window:" data-zh="按威力時段篩選：">Filter by Power Window:</label>
+            <select id="powerWindowFilter" onchange="filterCards()">
+              <option value="">-- All --</option>
+              <option value="Early">Early</option>
+              <option value="Mid">Mid</option>
+              <option value="Late">Late</option>
+            </select>
+          </div>
+
+          <button class="btn btn-secondary" onclick="resetCardFilters()" data-en="Reset" data-zh="重置">Reset</button>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="cards-grid" id="cardsGrid">
+          <p data-en="Loading cards..." data-zh="載入卡牌中...">Loading cards...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DECK ARCHETYPES PAGE -->
+    <section id="page-decks" class="page">
+      <div class="container">
+        <h1 data-en="Deck Archetypes" data-zh="套牌原型">Deck Archetypes</h1>
+        <p class="subtitle" data-en="Choose your strategy. Learn the win conditions. Understand the risks." data-zh="選擇你的策略。了解勝利條件。理解風險。">
+          Choose your strategy. Learn the win conditions. Understand the risks.
+        </p>
+
+        <!-- Decks List -->
+        <div class="decks-list" id="decksList">
+          <p data-en="Loading decks..." data-zh="載入套牌中...">Loading decks...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEGINNER PAGE -->
+    <section id="page-beginner" class="page">
+      <div class="container">
+        <h1 data-en="Getting Started with SAO" data-zh="SAO 新手指南">Getting Started with SAO</h1>
+
+        <!-- Progression Path -->
+        <div class="progression-section">
+          <div class="progression-step">
+            <h2 data-en="Stage 1: Beginner" data-zh="階段 1：初學者">Stage 1: Beginner</h2>
+            <p data-en="You own the SAO Starter Deck. Focus on:" data-zh="你有 SAO 初始套牌。專注於：">You own the SAO Starter Deck. Focus on:</p>
+            <ul>
+              <li data-en="Understanding card roles (Engine, Enabler, Finisher, Tech, Filler)" data-zh="理解卡牌角色（Engine、Enabler、Finisher、Tech、Filler）">Understanding card roles (Engine, Enabler, Finisher, Tech, Filler)</li>
+              <li data-en="Resource management: play cards with synergy, not randomly" data-zh="資源管理：玩有協同作用的卡牌，而不是隨意">Resource management: play cards with synergy, not randomly</li>
+              <li data-en="Reading opponent threats early" data-zh="及早識別對手威脅">Reading opponent threats early</li>
+            </ul>
+            <div class="stage-cards">
+              <h3 data-en="Recommended Additions:" data-zh="推薦補充：">Recommended Additions:</h3>
+              <div id="stage1Cards" class="mini-grid"></div>
+            </div>
+          </div>
+
+          <div class="progression-step">
+            <h2 data-en="Stage 2: Stable" data-zh="階段 2：穩定">Stage 2: Stable</h2>
+            <p data-en="After adding key cards, build a consistent Midrange Tempo deck:" data-zh="添加關鍵卡牌後，建構一致的中速進攻套牌：">After adding key cards, build a consistent Midrange Tempo deck:</p>
+            <ul>
+              <li data-en="4 Engine cards (Asuna, Yui) - resource acceleration" data-zh="4 張 Engine 卡牌（亞絲娜、尤基）- 資源加速">4 Engine cards (Asuna, Yui) - resource acceleration</li>
+              <li data-en="4 Enabler cards (Leafa, Klein) - tempo support" data-zh="4 張 Enabler 卡牌（莉法、克萊因）- 節奏支援">4 Enabler cards (Leafa, Klein) - tempo support</li>
+              <li data-en="2 Finisher cards (Kirito) - mid-game payoff" data-zh="2 張 Finisher 卡牌（桐人）- 中期回報">2 Finisher cards (Kirito) - mid-game payoff</li>
+              <li data-en="3 Tech cards (Sinon, Sword Skill) - disruption" data-zh="3 張 Tech 卡牌（詩乃、劍技）- 幹擾">3 Tech cards (Sinon, Sword Skill) - disruption</li>
+            </ul>
+          </div>
+
+          <div class="progression-step">
+            <h2 data-en="Stage 3: Competitive-Lite" data-zh="階段 3：準競賽">Stage 3: Competitive-Lite</h2>
+            <p data-en="Master one archetype completely:" data-zh="完全掌握一個原型：">Master one archetype completely:</p>
+            <ul>
+              <li data-en="Play 10+ matches with the same deck" data-zh="用同一套牌進行 10+ 場比賽">Play 10+ matches with the same deck</li>
+              <li data-en="Understand all card interactions and edge cases" data-zh="理解所有卡牌互動和邊界情況">Understand all card interactions and edge cases</li>
+              <li data-en="Develop sideboard strategy for worst matchups" data-zh="針對最差配對制定備牌策略">Develop sideboard strategy for worst matchups</li>
+              <li data-en="Practice sequencing: when to play cards for maximum tempo" data-zh="練習序列化：何時玩卡牌以獲得最大節奏">Practice sequencing: when to play cards for maximum tempo</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Key Concepts -->
+        <section class="concepts-section">
+          <h2 data-en="Key Competitive Concepts" data-zh="主要競技概念">Key Competitive Concepts</h2>
+          <div class="concepts-grid">
+            <div class="concept-card">
+              <h3 data-en="Tempo" data-zh="節奏">Tempo</h3>
+              <p data-en="Getting value before your opponent. Low-cost, high-impact cards create tempo advantage." data-zh="在對手之前獲得價值。低成本、高效能卡牌創造節奏優勢。">Getting value before your opponent. Low-cost, high-impact cards create tempo advantage.</p>
+            </div>
+            <div class="concept-card">
+              <h3 data-en="Card Advantage" data-zh="卡牌優勢">Card Advantage</h3>
+              <p data-en="Having more options than your opponent. Engine cards generate this." data-zh="比對手有更多選擇。Engine 卡牌產生這種優勢。">Having more options than your opponent. Engine cards generate this.</p>
+            </div>
+            <div class="concept-card">
+              <h3 data-en="Resource Efficiency" data-zh="資源效率">Resource Efficiency</h3>
+              <p data-en="Maximize output per cost. Understand why each card is included." data-zh="最大化每單位成本的輸出。理解為什麼要包含每張卡牌。">Maximize output per cost. Understand why each card is included.</p>
+            </div>
+            <div class="concept-card">
+              <h3 data-en="Risk Profile" data-zh="風險評估">Risk Profile</h3>
+              <p data-en="Every deck has weaknesses. Know your worst matchups and plan accordingly." data-zh="每個套牌都有弱點。了解你最差的配對並相應規劃。">Every deck has weaknesses. Know your worst matchups and plan accordingly.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Card Detail Modal -->
+  <div id="cardModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeCardModal()">&times;</span>
+      <div id="cardDetail"></div>
+    </div>
+  </div>
+
+  <!-- Deck Detail Modal -->
+  <div id="deckModal" class="modal">
+    <div class="modal-content modal-large">
+      <span class="close" onclick="closeDeckModal()">&times;</span>
+      <div id="deckDetail"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
